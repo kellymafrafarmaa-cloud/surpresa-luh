@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpresa para a Luh 🎉</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff6ec4,#7873f5);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    background:rgba(0,0,0,0.25);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:20px 0;
+}
+
+button{
+    background:white;
+    color:#6a11cb;
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+h1{
+    margin-top:0;
+}
+
+.confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:10px;
+    background:white;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="uma-arlinda-mulher.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1 id="title">🎂 Feliz Aniversário, Luh!</h1>
+
+    <p id="text">
+        Você foi selecionada para participar do programa:
+        <br><br>
+        <b>"Será que hoje você ganha um presente?"</b> 🤔
+    </p>
+
+    <img id="photo" src="" style="display:none;">
+
+    <button onclick="nextStep()" id="btn">
+        CLIQUE AQUI
+    </button>
+</div>
+
+<script>
+
+const etapas = [
+
+{
+texto:"Antes de tudo, precisamos verificar se você realmente é a aniversariante... 🕵️‍♂️",
+foto:"foto1.jpg"
+},
+
+{
+texto:"Analisando documentos secretos... 📂",
+foto:"foto2.jpg"
+},
+
+{
+texto:"Encontramos evidências de momentos suspeitos... 📸😂",
+foto:"foto3.jpg"
+},
+
+{
+texto:"O sistema detectou um alto nível de zoeira nesta pessoa. 🤡",
+foto:"foto4.jpg"
+},
+
+{
+texto:"Consultando especialistas internacionais... 🌎",
+foto:"foto5.jpg"
+},
+
+{
+texto:"Resultado parcial: você continua sendo incrível. 😎",
+foto:"foto6.jpg"
+},
+
+{
+texto:"Mas ainda não acabou... precisamos de mais provas! 🔍",
+foto:"foto7.jpg"
+},
+
+{
+texto:"Encontramos mais uma foto comprometora. 😂",
+foto:"foto8.jpg"
+},
+
+{
+texto:"Carregando presente... █████████░ 90%",
+foto:"foto9.jpg"
+},
+
+{
+texto:"Quase lá... Prepare-se! 🚀",
+foto:"foto10.jpg"
+}
+
+];
+
+let etapaAtual = -1;
+
+function nextStep(){
+
+    const musica = document.getElementById("musica");
+
+    if (musica.paused){
+        musica.play();
+    }
+
+    etapaAtual++;
+
+    if(etapaAtual < etapas.length){
+
+        document.getElementById("text").innerHTML =
+        etapas[etapaAtual].texto;
+
+        document.getElementById("photo").style.display = "block";
+
+        document.getElementById("photo").src =
+        etapas[etapaAtual].foto;
+
+        const frases = [
+            "CONTINUAR 😏",
+            "PRÓXIMO 😂",
+            "CLIQUE DE NOVO 👀",
+            "MAIS UMA VEZ 🤭",
+            "NÃO DESISTA 🤣"
+        ];
+
+        document.getElementById("btn").innerHTML =
+        frases[Math.floor(Math.random()*frases.length)];
+
+    }else{
+
+        document.getElementById("title").innerHTML =
+        "🎉 PARABÉNS, LUH! 🎉";
+
+        document.getElementById("text").innerHTML =
+        `
+        <h2>MISSÃO CONCLUÍDA ✅</h2>
+
+        Depois de uma investigação extremamente séria,
+        envolvendo especialistas, inteligência artificial
+        e um pouco de fofoca...
+
+        <br><br>
+
+        Você ganhou um:
+
+        <h1>💸 VALE PIX 💸</h1>
+
+        <p>Apresente este cupom à sua irmã para resgate imediato 😎</p>
+        `;
+
+        document.getElementById("photo").src =
+        "vale-pix.jpg";
+
+        document.getElementById("btn").style.display =
+        "none";
+
+        criarConfetes();
+    }
+}
+
+function criarConfetes(){
+
+    for(let i=0;i<100;i++){
+
+        const confetti =
+        document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left =
+        Math.random()*100 + "vw";
+
+        confetti.style.animationDuration =
+        (Math.random()*3+2)+"s";
+
+        confetti.style.opacity =
+        Math.random();
+
+        document.body.appendChild(confetti);
+    }
+}
+
+</script>
+
+</body>
+</html>
